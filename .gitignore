@@ -18,6 +18,8 @@
 # 디버그 관련
 *.pdb
 *.ilk
+
+#기타 확장자
 *.png
 *.zip
 
@@ -25,6 +27,8 @@
 build/
 CMakeCache.txt
 CMakeFiles/
+
+junk/
 
 CLAUDE.md
 july.txt
@@ -39,3 +43,4 @@ August.txt
 C/DSA/Class/week11/20253763 정도균.zip
 C/DSA/Class/week11/Dijkstra.png
 C/DSA/Class/week11/Floyd.png
+auto_commit_push.sh
