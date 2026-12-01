@@ -49,6 +49,20 @@ void insert_edge(GraphType *g, int u, int v) {
     g->list[v] = node2;
 }
 
+// 단방향 간선 삽입: u -> v
+void insert_directed_edge(GraphType *g, int u, int v) {
+    GraphNode* node;
+    if(u >= g->n || v >= g->n || u < 0 || v < 0) {
+        fprintf(stderr, "No EXIST VERTEX!\n");
+        return;
+    }
+    node = (GraphNode*)malloc(sizeof(GraphNode));
+
+    node->vertex = v;
+    node->link = g->list[u];
+    g->list[u] = node;
+}
+
 void print_list(GraphType *g) {
     for(int i = 0; i < g->n; i++) {
         GraphNode* p = g->list[i];
