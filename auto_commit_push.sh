@@ -95,10 +95,11 @@ series() {
 declare -A TOPIC=([Graph]=그래프 [sort]=정렬 [search]=검색 [hash]=해시)
 declare -A KIND=([textbook]="교재 코드 따라치기" [problems]="문제 풀이")
 
-# 파일 경로 -> KEY(묶음 이름), MSG(제안 메시지)
+# 파일 경로 -> KEY(묶음 이름), MSG(제안 메시지), ITEM(메시지 뒤 괄호에 모을 문제 번호)
 classify() {
     local p="$1" d
     d=$(dirname "$p")
+    ITEM=""
     if [[ "$p" =~ ^C/DSA/exam/final/([^/]+)/(textbook|problems)/ ]]; then
         local t="${BASH_REMATCH[1]}" k="${BASH_REMATCH[2]}"
         KEY="final/$t/$k"
@@ -120,14 +121,32 @@ classify() {
         KEY="${BASH_REMATCH[1]}"
         local n="${BASH_REMATCH[3]}"
         MSG=$(series "" "STL pt$n" "STL pt$n: ch$n")   # 폴더를 옮겨도 번호 유지
-    elif [[ "$p" =~ ^(C\+\+/PS/algorithm_for_PS/ch([0-9]+))/ ]]; then
+    elif [[ "$p" =~ ^(C\+\+/(PS|C\+\+basic)/algorithm_for_PS/ch([0-9]+))/ ]]; then
         KEY="${BASH_REMATCH[1]}"
-        local h="실전 알고리즘 ${BASH_REMATCH[2]}장"
+        local h="실전 알고리즘 ${BASH_REMATCH[3]}장"
         MSG=$(series "" "$h" "$h")
-    elif [[ "$p" =~ ^C\+\+/PS/contest/atcoder/.*(a[bwrg]c[0-9]+)/[^/]+\.cpp$ ]]; then
-        KEY="$d"; MSG="${BASH_REMATCH[1]}"          # 문제 번호는 아래에서 붙임
-    elif [[ "$p" =~ ^C\+\+/PS/contest/codeforces/(Div[0-9]+)/([0-9]+)/[^/]+\.cpp$ ]]; then
-        KEY="$d"; MSG="${BASH_REMATCH[1]} ${BASH_REMATCH[2]}"
+    elif [[ "$p" =~ ^C\+\+/OJ/atcoder/(.*/)?(a[bwrg]c[0-9]+)/([^/]+)\.cpp$ ]]; then
+        local c="${BASH_REMATCH[2]}"
+        ITEM="${BASH_REMATCH[3]#"$c"}"; ITEM="${ITEM,,}"   # a.cpp, awc0061A.cpp 모두 a
+        KEY="$d"; MSG="$c"
+    elif [[ "$p" =~ ^C\+\+/OJ/codeforces/(Div[0-9]+)/([0-9]+)/([^/]+)\.cpp$ ]]; then
+        KEY="$d"; MSG="${BASH_REMATCH[1]} ${BASH_REMATCH[2]}"; ITEM="${BASH_REMATCH[3]}"
+    elif [[ "$p" =~ ^C\+\+/OJ/codeforces/.*/([^/]+)\.cpp$ ]]; then
+        KEY="$d"; MSG="Codeforces"; ITEM="${BASH_REMATCH[1]}"
+    elif [[ "$p" =~ ^C\+\+/OJ/CSES/[0-9]+\.([^/]+)/([^/]+)\.cpp$ ]]; then
+        KEY="$d"; MSG="CSES ${BASH_REMATCH[1]}"; ITEM="${BASH_REMATCH[2]}"
+    elif [[ "$p" =~ ^C\+\+/OJ/USACO/[0-9]+\.([^/]+)/.*/?([^/]+)\.cpp$ ]]; then
+        KEY="$d"; MSG="USACO ${BASH_REMATCH[1]}"; ITEM=$(basename "$p" .cpp)
+        local sec="${d##*/}"   # 가장 안쪽 단원명 (예: 1.2.1 Basic Complete Search)
+        if [[ "$sec" == [0-9]*.[0-9]*" "* ]]; then MSG+=" $sec"; fi
+    elif [[ "$p" == "C++/OJ/USACO/index.txt" ]]; then
+        KEY="usaco/index"; MSG="USACO 목차 업데이트"
+    elif [[ "$p" == "C++/OJ/atcoder/TRACKER.md" ]]; then
+        KEY="tracker/atcoder"; MSG="AtCoder 트래커 업데이트"
+    elif [[ "$p" == "C++/OJ/codeforces/TRACKER.md" ]]; then
+        KEY="tracker/codeforces"; MSG="Codeforces 트래커 업데이트"
+    elif [[ "$p" == "C++/OJ/template.cpp" ]]; then
+        KEY="template"; MSG="PS 템플릿 업데이트"
     elif [[ "$p" =~ /ThisIsDnA/([^/]+)/ ]]; then
         KEY="ThisIsDnA/${BASH_REMATCH[1]}"; MSG="이것이 자료구조&알고리즘이다 ${BASH_REMATCH[1]}"
     elif [[ "$p" =~ ^C/DSA/Practice/(ch[0-9]+)/ ]]; then
@@ -145,7 +164,7 @@ classify() {
 }
 
 # ---------- 변경 파일 수집 및 묶기 ----------
-declare -A FILES=() MSGS=() LETTERS=() MOVED=()
+declare -A FILES=() MSGS=() ITEMS=() MOVED=()
 KEYS=() DELETED=() SKIPPED=()
 
 excluded() {
@@ -179,12 +198,13 @@ while IFS= read -r -d '' entry; do
     classify "$path"
     if [[ -z "${FILES[$KEY]:-}" ]]; then KEYS+=("$KEY"); MSGS[$KEY]="$MSG"; fi
     FILES[$KEY]+="$path"$'\n'
-    if [[ "$path" =~ ^C\+\+/PS/contest/.*/([a-z])\.cpp$ ]]; then
-        LETTERS[$KEY]+="${LETTERS[$KEY]:+, }${BASH_REMATCH[1]}"
-    fi
+    [[ -z "$ITEM" ]] || ITEMS[$KEY]+="$ITEM"$'\n'
 done < <(git status --porcelain=v1 -z --untracked-files=all --no-renames)
 
-for k in "${!LETTERS[@]}"; do MSGS[$k]+="(${LETTERS[$k]})"; done
+for k in "${!ITEMS[@]}"; do   # 번호순 정렬 (2 < 10)
+    list=$(printf '%s' "${ITEMS[$k]}" | sort -V | paste -sd, -)
+    MSGS[$k]+="(${list//,/, })"
+done
 
 if (( ${#SKIPPED[@]} )); then
     echo "제외한 파일 ${#SKIPPED[@]}개 (${EXCLUDES[*]})"
