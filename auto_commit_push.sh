@@ -108,6 +108,9 @@ classify() {
         KEY="mid_term"; MSG=$(numbered "알고리즘 중간고사 공부")
     elif [[ "$p" =~ ^C/DSA/Class/(week[0-9]+)/ ]]; then
         KEY="class/${BASH_REMATCH[1]}"; MSG="알고리즘 수업 실습: ${BASH_REMATCH[1]}"
+    elif [[ "$p" =~ ^(C/CSAPP/(ch[0-9]+))/ ]]; then
+        KEY="${BASH_REMATCH[1]}"
+        MSG=$(series "$KEY" "CSAPP" "CSAPP: ${BASH_REMATCH[2]}")
     elif [[ "$p" =~ ^(C/TCP-IP/(ch[0-9]+))/ ]]; then
         KEY="${BASH_REMATCH[1]}"
         MSG=$(series "$KEY" "소켓 프로그래밍" "소켓 프로그래밍: ${BASH_REMATCH[2]}")
