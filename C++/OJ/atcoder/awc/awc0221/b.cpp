@@ -38,11 +38,10 @@ int main() {
     }
 
     for(int i = 0; i < N; i++) {
-        for(int j = 1; j < N; j++) {
-            ll all = plant[i].first + plant[j].first;;
+        for(int j = i + 1; j < N; j++) {
+            ll all = plant[i].first + plant[j].first;
             ll planted = plant[i].second + plant[j].second;
-            int ratio = planted / all;
-            if(ratio < P) {
+            if(planted * 100 >= P * all) {
                 cnt++;
             }
         }
