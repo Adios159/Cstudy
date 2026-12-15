@@ -18,7 +18,6 @@ int main() {
         in_deg[p[i]]++;
     }
 
-    // Peel off tree nodes not belonging to any cycle
     queue<int> q;
     for (int i = 1; i <= n; ++i) {
         if (in_deg[i] == 0) {
@@ -39,8 +38,6 @@ int main() {
         }
     }
 
-    // Remaining nodes with in_deg > 0 form disjoint directed cycles.
-    // Record each cycle node's unique predecessor on the cycle.
     vector<int> cycle_prev(n + 1, 0);
     vector<int> pos(n + 1, 0);
     for (int i = 1; i <= n; ++i) {
@@ -50,13 +47,11 @@ int main() {
         }
     }
 
-    // Propagate effective cycle positions outward into the trees
     for (int idx = static_cast<int>(order.size()) - 1; idx >= 0; --idx) {
         int u = order[idx];
         pos[u] = cycle_prev[pos[p[u]]];
     }
 
-    // Count nodes sharing the same effective cycle position
     vector<long long> cnt(n + 1, 0);
     for (int i = 1; i <= n; ++i) {
         cnt[pos[i]]++;

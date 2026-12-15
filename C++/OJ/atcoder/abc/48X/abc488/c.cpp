@@ -47,8 +47,8 @@ int main() {
     long ans = pivot;
 
     for(int i = cnt; i < N; i++) {
-        if(S[i] == '1') ans++;
-        if(S[i - cnt] == '1') ans--;
+        if(S[i] == '1') pivot++;
+        if(S[i - cnt] == '1') pivot--;
         ans = max(ans, pivot);
     }
 
