@@ -106,9 +106,11 @@ classify() {
         MSG=$(numbered "알고리즘 기말고사 대비-${TOPIC[$t]:-$t} ${KIND[$k]}")
     elif [[ "$p" =~ ^C/DSA/(exam/)?mid_term/ ]]; then
         KEY="mid_term"; MSG=$(numbered "알고리즘 중간고사 공부")
-    elif [[ "$p" =~ ^C/DSA/Class/(week[0-9]+)/ ]]; then
-        KEY="class/${BASH_REMATCH[1]}"; MSG="알고리즘 수업 실습: ${BASH_REMATCH[1]}"
-    elif [[ "$p" =~ ^(C/CSAPP/(ch[0-9]+))/ ]]; then
+    elif [[ "$p" =~ ^C/DSA/Class/(MidTerm|Final)/(week[0-9]+)/ ]]; then
+        KEY="class/${BASH_REMATCH[1]}/${BASH_REMATCH[2]}"; MSG="알고리즘 수업 실습: ${BASH_REMATCH[2]}"
+    elif [[ "$p" =~ ^C/DSA/Class/ ]]; then
+        KEY="class/$d"; MSG="파일 업데이트: $d"
+    elif [[ "$p" =~ ^(CS/CSAPP/(ch[0-9]+))/ ]]; then
         KEY="${BASH_REMATCH[1]}"
         MSG=$(series "$KEY" "CSAPP" "CSAPP: ${BASH_REMATCH[2]}")
     elif [[ "$p" =~ ^(C/TCP-IP/(ch[0-9]+))/ ]]; then
@@ -120,6 +122,12 @@ classify() {
     elif [[ "$p" =~ ^(C\+\+/expert_C\+\+/(ch[0-9]+))/ ]]; then
         KEY="${BASH_REMATCH[1]}"
         MSG=$(series "$KEY" "전문가를 위한 C++" "전문가를 위한 C++: ${BASH_REMATCH[2]}")
+    elif [[ "$p" =~ ^(C\+\+/C\+\+basic/forzan_cpp/(ch[0-9]+))/ ]]; then
+        KEY="${BASH_REMATCH[1]}"
+        MSG=$(series "$KEY" "포르잔C++" "포르잔C++: ${BASH_REMATCH[2]}")
+    elif [[ "$p" =~ ^(C\+\+/C\+\+basic/HighendC\+\+/(ch[0-9]+))/ ]]; then
+        KEY="${BASH_REMATCH[1]}"
+        MSG=$(series "$KEY" "명품 C++" "명품 C++ ${BASH_REMATCH[2]#ch}장")
     elif [[ "$p" =~ ^(C\+\+/(C\+\+basic/)?STL/pt[0-9]+/ch([0-9]+))/ ]]; then
         KEY="${BASH_REMATCH[1]}"
         local n="${BASH_REMATCH[3]}"
@@ -150,10 +158,14 @@ classify() {
         KEY="tracker/codeforces"; MSG="Codeforces 트래커 업데이트"
     elif [[ "$p" == "C++/OJ/template.cpp" ]]; then
         KEY="template"; MSG="PS 템플릿 업데이트"
+    elif [[ "$p" =~ ^C/DSA/Algorithm/CLRS/(ch[0-9]+)/ ]]; then
+        KEY="clrs/${BASH_REMATCH[1]}"; MSG="CLRS ${BASH_REMATCH[1]}"
     elif [[ "$p" =~ /ThisIsDnA/([^/]+)/ ]]; then
         KEY="ThisIsDnA/${BASH_REMATCH[1]}"; MSG="이것이 자료구조&알고리즘이다 ${BASH_REMATCH[1]}"
     elif [[ "$p" =~ ^C/DSA/Practice/(ch[0-9]+)/ ]]; then
         KEY="practice/${BASH_REMATCH[1]}"; MSG="자료구조&알고리즘 연습문제: ${BASH_REMATCH[1]}"
+    elif [[ "$p" =~ ^Math/ ]]; then
+        KEY="math"; MSG="수학 공부"
     elif [[ "$p" == "README.md" ]]; then
         KEY="readme"; MSG="리드미 업데이트"
     elif [[ "$p" == ".gitignore" ]]; then
