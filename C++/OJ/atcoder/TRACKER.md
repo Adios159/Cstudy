@@ -169,37 +169,37 @@ AtCoder ABC/AWC 문제풀이 기록. 새 문제를 풀면 해당 대회 표에 �
 
 | 대회 | 문제 | 파일 | 풀이 날짜 | 복습 필요 | 메모 |
 |------|------|------|-----------|:---------:|------|
-| AWC0061 | A | [awc0061A.cpp](awc/awc0061/awc0061A.cpp) | 2026-06-01 | | |
-| AWC0061 | B | [awc0061B.cpp](awc/awc0061/awc0061B.cpp) | 2026-06-01 | | |
-| AWC0062 | A | [awc0062A.cpp](awc/awc0062/awc0062A.cpp) | 2026-06-01 | | |
-| AWC0062 | B | [awc0062B.cpp](awc/awc0062/awc0062B.cpp) | 2026-06-01 | | |
-| AWC0063 | A | [awc0063A.cpp](awc/awc0063/awc0063A.cpp) | 2026-06-01 | | |
-| AWC0063 | B | [awc0063B.cpp](awc/awc0063/awc0063B.cpp) | 2026-06-01 | | |
-| AWC0064 | A | [a.cpp](awc/awc0064/a.cpp) | 2026-07-08 | | |
-| AWC0064 | B | [b.cpp](awc/awc0064/b.cpp) | 2026-07-08 | | |
-| AWC0064 | C | [c.cpp](awc/awc0064/c.cpp) | 2026-07-08 | | |
-| AWC0068 | A | [a.cpp](awc/awc0068/a.cpp) | 2026-06-01 | | |
-| AWC0068 | B | [b.cpp](awc/awc0068/b.cpp) | 2026-07-03 | | |
-| AWC0071 | A | [a.cpp](awc/awc0071/a.cpp) | 2026-07-25 | | |
-| AWC0071 | B | [b.cpp](awc/awc0071/b.cpp) | 2026-07-25 | | |
-| AWC0079 | A | [a.cpp](awc/awc0079/a.cpp) | 2026-07-07 | | |
-| AWC0081 | A | [awc0081A.cpp](awc/awc0081/awc0081A.cpp) | 2026-06-02 | | |
-| AWC0081 | B | [awc0081B.cpp](awc/awc0081/awc0081B.cpp) | 2026-06-02 | | |
-| AWC0081 | C | [awc0081C.cpp](awc/awc0081/awc0081C.cpp) | 2026-06-01 | | |
-| AWC0094 | A | [a.cpp](awc/awc0094/a.cpp) | 2026-07-21 | | |
-| AWC0094 | B | [b.cpp](awc/awc0094/b.cpp) | 2026-07-21 | | |
-| AWC0100 | A | [a.cpp](awc/awc0100/a.cpp) | 2026-07-27 | | |
-| AWC0100 | B | [b.cpp](awc/awc0100/b.cpp) | 2026-07-27 | | |
-| AWC0103 | A | [a.cpp](awc/awc0103/a.cpp) | 2026-07-02 | | |
-| AWC0103 | B | [b.cpp](awc/awc0103/b.cpp) | 2026-07-02 | | |
-| AWC0104 | A | [a.cpp](awc/awc0104/a.cpp) | 2026-07-02 | | |
-| AWC0104 | B | [b.cpp](awc/awc0104/b.cpp) | 2026-07-02 | | |
-| AWC0108 | A | [a.cpp](awc/awc0108/a.cpp) | 2026-07-09 | | |
-| AWC0108 | B | [b.cpp](awc/awc0108/b.cpp) | 2026-07-09 | | |
-| AWC0111 | A | [a.cpp](awc/awc0111/a.cpp) | 2026-07-14 | | |
-| AWC0112 | A | [a.cpp](awc/awc0112/a.cpp) | 2026-07-17 | | |
-| AWC0124 | A | [a.cpp](awc/awc0124/a.cpp) | 2026-07-27 | | |
-| AWC0124 | B | [b.cpp](awc/awc0124/b.cpp) | 2026-07-27 | | |
+| AWC0061 | A | [a.cpp](awc/006X/awc0061/a.cpp) | 2026-06-01 | | |
+| AWC0061 | B | [b.cpp](awc/006X/awc0061/b.cpp) | 2026-06-01 | | |
+| AWC0062 | A | [a.cpp](awc/006X/awc0062/a.cpp) | 2026-06-01 | | |
+| AWC0062 | B | [b.cpp](awc/006X/awc0062/b.cpp) | 2026-06-01 | | |
+| AWC0063 | A | [a.cpp](awc/006X/awc0063/a.cpp) | 2026-06-01 | | |
+| AWC0063 | B | [b.cpp](awc/006X/awc0063/b.cpp) | 2026-06-01 | | |
+| AWC0064 | A | [a.cpp](awc/006X/awc0064/a.cpp) | 2026-07-08 | | |
+| AWC0064 | B | [b.cpp](awc/006X/awc0064/b.cpp) | 2026-07-08 | | |
+| AWC0064 | C | [c.cpp](awc/006X/awc0064/c.cpp) | 2026-07-08 | | |
+| AWC0068 | A | [a.cpp](awc/006X/awc0068/a.cpp) | 2026-06-01 | | |
+| AWC0068 | B | [b.cpp](awc/006X/awc0068/b.cpp) | 2026-07-03 | | |
+| AWC0071 | A | [a.cpp](awc/007X/awc0071/a.cpp) | 2026-07-25 | | |
+| AWC0071 | B | [b.cpp](awc/007X/awc0071/b.cpp) | 2026-07-25 | | |
+| AWC0079 | A | [a.cpp](awc/007X/awc0079/a.cpp) | 2026-07-07 | | |
+| AWC0081 | A | [a.cpp](awc/008X/awc0081/a.cpp) | 2026-06-02 | | |
+| AWC0081 | B | [b.cpp](awc/008X/awc0081/b.cpp) | 2026-06-02 | | |
+| AWC0081 | C | [c.cpp](awc/008X/awc0081/c.cpp) | 2026-06-01 | | |
+| AWC0094 | A | [a.cpp](awc/009X/awc0094/a.cpp) | 2026-07-21 | | |
+| AWC0094 | B | [b.cpp](awc/009X/awc0094/b.cpp) | 2026-07-21 | | |
+| AWC0100 | A | [a.cpp](awc/010X/awc0100/a.cpp) | 2026-07-27 | | |
+| AWC0100 | B | [b.cpp](awc/010X/awc0100/b.cpp) | 2026-07-27 | | |
+| AWC0103 | A | [a.cpp](awc/010X/awc0103/a.cpp) | 2026-07-02 | | |
+| AWC0103 | B | [b.cpp](awc/010X/awc0103/b.cpp) | 2026-07-02 | | |
+| AWC0104 | A | [a.cpp](awc/010X/awc0104/a.cpp) | 2026-07-02 | | |
+| AWC0104 | B | [b.cpp](awc/010X/awc0104/b.cpp) | 2026-07-02 | | |
+| AWC0108 | A | [a.cpp](awc/010X/awc0108/a.cpp) | 2026-07-09 | | |
+| AWC0108 | B | [b.cpp](awc/010X/awc0108/b.cpp) | 2026-07-09 | | |
+| AWC0111 | A | [a.cpp](awc/011X/awc0111/a.cpp) | 2026-07-14 | | |
+| AWC0112 | A | [a.cpp](awc/011X/awc0112/a.cpp) | 2026-07-17 | | |
+| AWC0124 | A | [a.cpp](awc/012X/awc0124/a.cpp) | 2026-07-27 | | |
+| AWC0124 | B | [b.cpp](awc/012X/awc0124/b.cpp) | 2026-07-27 | | |
 
 ## 통계
 
