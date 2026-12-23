@@ -1,56 +1,40 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
+
 using namespace std;
 
-// ---------- 타입 별칭 ----------
-typedef long long ll;
-typedef unsigned long long ull;
-typedef pair<int, int> pii;
-typedef pair<ll, ll> pll;
-typedef vector<int> vi;
-typedef vector<ll> vl;
-typedef vector<pair<int, int>> vpii;
-typedef vector<pll> vpll;
-typedef vector<vi> vvi;
-typedef vector<vl> vvl;
-typedef string str;
-typedef vector<bool> vb;
-
-// ---------- 매크로 ----------
-#define fastio ios_base::sync_with_stdio(false); cin.tie(nullptr); cout.tie(nullptr)
-#define all(x) (x).begin(), (x).end()
-#define rall(x) (x).rbegin(), (x).rend()
-#define sz(x) (int)(x).size()
-
-// ---------- 상수 ----------
-const int INF = 1e9;
-const ll LLINF = 4e18;
-const int MOD = 1e9 + 7;
-const double PI = 3.14159265358979;
-
 int main() {
-    ifstream fin("diamond.in");
-    ofstream fout("diamond.out");
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-    int n, k;
-    if (!(fin >> n >> k)) return 0;
+    int n;
+    if (!(cin >> n)) return 0;
 
-    vector<int> sizes(n);
+    vector<int> p(n);
     for (int i = 0; i < n; ++i) {
-        fin >> sizes[i];
+        cin >> p[i];
     }
 
-    sort(sizes.begin(), sizes.end());
+    int ans = 0;
 
-    int max_count = 0;
-    int right = 0;
+    for (int i = 0; i < n; ++i) {
+        int sum = 0;
+        for (int j = i; j < n; ++j) {
+            sum += p[j];
+            int count = j - i + 1;
 
-    for (int left = 0; left < n; ++left) {
-        while (right < n && sizes[right] - sizes[left] <= k) {
-            right++;
+            if (sum % count == 0) {
+                int avg = sum / count;
+                for (int k = i; k <= j; ++k) {
+                    if (p[k] == avg) {
+                        ans++;
+                        break;
+                    }
+                }
+            }
         }
-        max_count = max(max_count, right - left);
     }
 
-    fout << max_count << "\n";
+    cout << ans << "\n";
     return 0;
 }
