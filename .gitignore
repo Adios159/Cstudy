@@ -47,3 +47,7 @@ auto_commit_push.sh
 
 # CSAPP 랩 핸드아웃 (저작권 문구 있음, 공개 레포에는 올리지 않음)
 C/CSAPP/labs/*/handout/
+
+# Rust 빌드 산출물 (cargo)
+Rust/**/target/
+*.rs.bk
